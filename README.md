@@ -27,5 +27,5 @@ npm run preview
 ## Documentación
 
 - [Índice de documentación](docs/README.md) — arquitectura, decisiones de diseño, auditorías e informes de implementación.
-- [Operación y despliegue](docs/operacion/README.md) — dónde actualizar la carta, cómo preparar el proyecto para GitHub y cómo publicar en Cloudflare Pages.
+- [Operación y despliegue](docs/operacion/README.md) — dónde actualizar la carta, cómo preparar el proyecto para GitHub y cómo publicar en Cloudflare.
 - [Implementación y validación](docs/implementation/ui-ux/README.md) — resultados de los bloques A–G y pruebas pendientes.

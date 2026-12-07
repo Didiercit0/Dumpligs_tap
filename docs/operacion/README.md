@@ -27,6 +27,14 @@ El pedido se prepara en el navegador y el mensaje de WhatsApp queda editable. El
 2. En **Direct Upload**, sube el contenido compilado como carpeta o ZIP. El ZIP debe tener `index.html` en la raíz. [Guía de Cloudflare Pages](https://developers.cloudflare.com/pages/get-started/direct-upload/)
 3. Comprueba el sitio en su URL de Cloudflare. Cuando corresponda, conecta el dominio desde **Custom domains**. [Dominios personalizados](https://developers.cloudflare.com/pages/configuration/custom-domains/)
 
+## Publicar en Cloudflare Workers desde GitHub
+
+En **Settings → Build** del Worker `dumpligs-tap`, usa `npm run build` como comando de compilación y `npx wrangler deploy` como comando de despliegue. Deja la raíz del repositorio como directorio de trabajo. Incluye [`wrangler.jsonc`](../../wrangler.jsonc) en el commit que despliegue Cloudflare. [Configuración de Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+
+Wrangler toma los archivos estáticos de `dist/`. [`public/_redirects`](../../public/_redirects) sirve la portada en `/`, las páginas conservan las rutas `.html` y `404.html` responde a las rutas que no existen. [Páginas 404 en Workers](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/)
+
+## Dominio e indexación
+
 Para una prueba en Cloudflare, compila sin definir `SITE_URL`. La portada y la carta reciben `noindex` y la compilación omite el sitemap. `noindex` indica a los buscadores que omitan la página y el enlace sigue siendo accesible.
 
 Para producción, define `SITE_URL` con el origen HTTPS definitivo, sin ruta ni parámetros. Ejemplo en PowerShell:
