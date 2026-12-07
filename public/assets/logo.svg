@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>Dumplings Tap</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .ring { stroke-dasharray: 1; animation: trace 620ms cubic-bezier(.23,.7,.24,1) both; }
+      @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    }
+  </style>
+  <g fill="none">
+    <circle class="ring" cx="60" cy="60" r="53" pathLength="1" stroke="#ef594b" stroke-width="2.8" transform="rotate(-90 60 60)"/>
+    <circle cx="60" cy="60" r="46" stroke="#f6ead5" stroke-opacity=".56" stroke-width=".85"/>
+    <path d="M47 90h26M52 95h16" stroke="#ef594b" stroke-linecap="round" stroke-width="1.4"/>
+    <g stroke="#fff4df" stroke-linecap="round">
+      <path d="m19 29 7 60m-1-64 6 62m70-58-7 60m1-64-6 62" stroke-width="2.25"/>
+      <path d="M44 44c4-3 7-12 16-12s12 9 16 12c-1 7-30 7-32 0Z" stroke-width="1.75" stroke-linejoin="round"/>
+      <path d="M53 35l3 6m4-9 2 8m5-5 1 6" stroke="#ef594b" stroke-width="1.5"/>
+    </g>
+  </g>
+  <text x="60" y="64" fill="#ff7765" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" textLength="62" lengthAdjust="spacingAndGlyphs">DUMPLINGS</text>
+  <text x="60" y="82" fill="#fff4df" font-family="Arial, sans-serif" font-size="17" font-weight="bold" letter-spacing="1.5" text-anchor="middle">TAP</text>
+</svg>

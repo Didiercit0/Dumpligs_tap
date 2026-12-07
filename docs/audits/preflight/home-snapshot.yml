@@ -1,0 +1,141 @@
+- generic [ref=e2]:
+  - link "Saltar al contenido" [ref=e3] [cursor=pointer]:
+    - /url: "#contenido"
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "Dumplings Tap, inicio" [ref=e6] [cursor=pointer]:
+        - /url: "#inicio"
+        - generic [ref=e7]:
+          - generic [ref=e8]: Dumplings
+          - generic [ref=e9]: Tap
+      - navigation "Principal" [ref=e10]:
+        - link "La cocina" [ref=e11] [cursor=pointer]:
+          - /url: "#cocina"
+        - link "Menú" [ref=e12] [cursor=pointer]:
+          - /url: menu.html
+        - link "Ubicación" [ref=e13] [cursor=pointer]:
+          - /url: "#ubicacion"
+        - link "Pedidos" [ref=e14] [cursor=pointer]:
+          - /url: "#pedidos"
+  - main [ref=e15]:
+    - region "Dumplings hechos en casa." [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - paragraph [ref=e19]: RECETA ORIGINAL CHINA
+          - heading [level=1] [ref=e21]:
+            - text: Dumplings
+            - emphasis [ref=e22]: hechos en casa.
+          - paragraph [ref=e23]: ¿Se te antojaron unos dumplings? Explora la carta y haz tu pedido por WhatsApp.
+          - generic [ref=e24]:
+            - link "Armar mi pedido" [ref=e25] [cursor=pointer]:
+              - /url: menu.html
+            - link "Consultar por WhatsApp" [ref=e26] [cursor=pointer]:
+              - /url: https://wa.me/529624815616
+        - figure "饺子 DUMPLINGS TAP HECHOS EN CASA" [ref=e27]:
+          - img "Plato de Dumplings Tap con dumplings, fideos y cebollín" [ref=e29]
+          - generic [ref=e30]:
+            - generic [ref=e31]: 饺子
+            - generic [ref=e32]: DUMPLINGS TAPHECHOS EN CASA
+    - region "De la carta." [ref=e34]:
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - heading [level=2] [ref=e37]:
+            - text: De la
+            - emphasis [ref=e38]: carta.
+          - link "Ver el menú completo" [ref=e39] [cursor=pointer]:
+            - /url: /menu.html
+        - list [ref=e40]:
+          - listitem [ref=e41]:
+            - link [ref=e42] [cursor=pointer]:
+              - /url: /menu.html#dumplings
+              - generic [ref=e43]:
+                - generic [ref=e44]:
+                  - heading "Dumplings mixtos" [level=3] [ref=e45]
+                  - paragraph [ref=e46]: 12 piezas al vapor
+                - strong [ref=e47]: $159
+          - listitem [ref=e48]:
+            - link [ref=e49] [cursor=pointer]:
+              - /url: /menu.html#ramen
+              - generic [ref=e50]:
+                - generic [ref=e51]:
+                  - heading "Ramen mixto" [level=3] [ref=e52]
+                  - paragraph [ref=e53]: Ramen convencional
+                - strong [ref=e54]: $189
+          - listitem [ref=e55]:
+            - link [ref=e56] [cursor=pointer]:
+              - /url: /menu.html#paquetes
+              - generic [ref=e57]:
+                - generic [ref=e58]:
+                  - heading "Fideos con dumplings" [level=3] [ref=e59]
+                  - paragraph [ref=e60]: Elige entre 4, 6, 8 o 10 piezas
+                - strong [ref=e61]: Desde $139
+    - region "De nuestra cocina a tu mesa." [ref=e62]:
+      - generic [ref=e63]:
+        - generic [ref=e64]:
+          - paragraph [ref=e65]: LA COCINA
+          - heading [level=2] [ref=e67]:
+            - text: De nuestra cocina
+            - emphasis [ref=e68]: a tu mesa.
+          - paragraph [ref=e69]: Dumplings hechos en casa, con receta original china.
+          - link "Ver @dumplingstap" [ref=e70] [cursor=pointer]:
+            - /url: https://www.instagram.com/dumplingstap/
+        - generic [ref=e71]:
+          - link "Una persona con delantal rojo prepara bebidas junto a las mesas del restaurante El equipo de Dumplings Tap" [ref=e72] [cursor=pointer]:
+            - /url: https://www.instagram.com/dumplingstap/p/DgZ-C4akYrf/
+            - img "Una persona con delantal rojo prepara bebidas junto a las mesas del restaurante" [ref=e73]
+            - generic [ref=e74]: El equipo de Dumplings Tap
+          - figure "Alrededor de la mesa" [ref=e75]
+          - figure "Listo para servir" [ref=e78]:
+            - img "Una persona del equipo sirve una bandeja con fideos, dumplings y caldo" [ref=e79]
+    - region "Visítanos en Tapachula." [ref=e81]:
+      - generic [ref=e82]:
+        - generic [ref=e83]:
+          - paragraph [ref=e84]: UBICACIÓN
+          - heading [level=2] [ref=e86]:
+            - text: Visítanos en
+            - emphasis [ref=e87]: Tapachula.
+          - list [ref=e88]:
+            - listitem [ref=e89]:
+              - heading "Laureles 1" [level=3] [ref=e90]
+              - paragraph [ref=e91]: "Calle Mangos #10, entre Palmas y Naranjos, Los Naranjos."
+              - paragraph [ref=e92]: Martes a domingo, de 12:00 p. m. a 7:40 p. m.
+              - link "Cómo llegar a Laureles 1" [ref=e93] [cursor=pointer]:
+                - /url: https://www.google.com/maps/dir/?api=1&destination=Dumplings%20Tap%2C%20Calle%20Mangos%2010%2C%20Los%20Naranjos%2C%20Tapachula%2C%20Chiapas
+                - text: Cómo llegar
+            - listitem [ref=e94]:
+              - heading "Plaza Kafeto" [level=3] [ref=e95]
+              - paragraph [ref=e96]: 4.ª Avenida Sur, entre 18 y 20 Poniente, frente a Plaza Kafeto.
+              - paragraph [ref=e97]: Martes a domingo, de 12:00 p. m. a 9:40 p. m.
+              - link "Cómo llegar a Plaza Kafeto" [ref=e98] [cursor=pointer]:
+                - /url: https://www.google.com/maps/dir/?api=1&destination=Dumplings%20Tap%2C%20frente%20a%20Plaza%20Kafeto%2C%204a%20Avenida%20Sur%20entre%2018%20y%2020%20Poniente%2C%20Tapachula%2C%20Chiapas
+                - text: Cómo llegar
+        - button "Mostrar mapa" [ref=e100]
+    - region "¿Qué se te antoja?" [ref=e101]:
+      - generic [ref=e102]:
+        - generic [ref=e103]:
+          - paragraph [ref=e104]: PEDIDOS
+          - heading "¿Qué se te antoja?" [level=2] [ref=e106]
+          - paragraph [ref=e107]: Elige tus platillos y la sucursal donde quieres recoger. Confirma tu pedido por WhatsApp.
+        - link "Ver la carta" [ref=e108] [cursor=pointer]:
+          - /url: menu.html
+  - contentinfo [ref=e109]:
+    - generic [ref=e110]:
+      - link "Dumplings Tap, volver al inicio" [ref=e111] [cursor=pointer]:
+        - /url: "#inicio"
+        - generic [ref=e112]:
+          - generic [ref=e113]: Dumplings
+          - generic [ref=e114]: Tap
+      - generic [ref=e115]:
+        - link "Ubicación" [ref=e116] [cursor=pointer]:
+          - /url: "#ubicacion"
+        - link "Instagram" [ref=e117] [cursor=pointer]:
+          - /url: https://www.instagram.com/dumplingstap/
+        - link "Facebook" [ref=e118] [cursor=pointer]:
+          - /url: https://www.facebook.com/share/19exGJeJSJ/
+        - link "WhatsApp" [ref=e119] [cursor=pointer]:
+          - /url: https://wa.me/529624815616
+    - navigation "Información legal" [ref=e120]:
+      - link "Aviso legal" [ref=e121] [cursor=pointer]:
+        - /url: /aviso-legal.html
+      - link "Privacidad y cookies" [ref=e122] [cursor=pointer]:
+        - /url: /privacidad.html

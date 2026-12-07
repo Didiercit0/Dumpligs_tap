@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muestras de tipografía de cuerpo — Dumplings Tap (propuesta, no implementada)</title>
+<!--
+  Documento de apoyo de la Etapa 3.1. NO forma parte del sitio y no usa su código.
+  - Shojumaru y Chakra Petch se cargan desde los archivos locales que el proyecto ya contiene.
+  - Figtree y Zen Kaku Gothic New se piden a Google Fonts SOLO al abrir esta página en tu navegador
+    (Google recibe tu IP; en el sitio real se alojarían localmente). Ningún archivo de fuente se
+    descargó ni se guardó en el repositorio. Sin conexión, esas dos columnas muestran la fuente de reserva.
+  - Todos los textos son reales y salen del sitio actual (HomePage.vue, catalog.json, branches.ts).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Shojumaru";src:url("../../../../public/assets/shojumaru-regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Chakra Petch";src:url("../../../../public/assets/chakra-petch-bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{--ink:#171411;--cream:#fff4df;--paper:#fff8ed;--red:#ef594b;--deep:#a52e25;--body:#e1cdb8;--line:#51443a;--display:"Shojumaru",Georgia,serif;--brand:"Chakra Petch",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#0f0d0b;color:var(--cream);font:16px/1.5 Arial,Helvetica,sans-serif;padding:24px}
+h1{font:400 1.4rem/1.2 var(--display);margin:0 0 4px}
+.lead{color:var(--body);max-width:70ch;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.col{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.col>header{padding:10px 14px;border-bottom:1px solid var(--line);font:700 .9rem var(--brand);letter-spacing:.04em;text-transform:uppercase;color:var(--red)}
+.col>header small{display:block;color:var(--body);font:400 .78rem Arial;text-transform:none;letter-spacing:0}
+.dark{background:var(--ink);padding:16px 14px}
+.light{background:var(--paper);color:#302019;padding:16px 14px}
+.o1{font-family:Arial,Helvetica,sans-serif}
+.o2{font-family:"Figtree",Arial,sans-serif}
+.o3{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",Arial,sans-serif}
+.dark h2,.light h2{font:400 1.45rem/1.1 var(--display);margin:0 0 8px}
+.dark h2 em{color:var(--red);font-style:normal}
+.light h2{color:#171411}
+p{margin:0 0 12px}
+.intro{font-size:1.0625rem;line-height:1.55;color:var(--body)}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 2px}
+.row b{font-weight:700;font-size:1rem}
+.price{font-weight:700;color:var(--deep);font-variant-numeric:tabular-nums}
+.sub{font-size:.9rem;color:#5c4a3d;margin:0 0 12px}
+.small{font-size:.8125rem;color:#5c4a3d}
+.dark .small{color:var(--body)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #d7b394;padding-top:8px;margin-top:8px}
+.total strong{font:700 1.25rem var(--brand)}
+.nums{font-size:1.1rem;letter-spacing:.02em;margin:8px 0 0}
+.nums.t{font-variant-numeric:tabular-nums}
+.note{margin-top:20px;color:var(--body);font-size:.85rem;max-width:80ch}
+</style>
+</head>
+<body>
+<h1>Tipografía de cuerpo: tres opciones con textos reales</h1>
+<p class="lead">Títulos en Shojumaru y totales en Chakra Petch (sin cambios). Solo cambia el cuerpo. Izquierda: Arial (actual). Centro: Figtree. Derecha: Zen Kaku Gothic New. Mira primero en el móvil (estrecha la ventana a ~390 px).</p>
+<div class="grid">
+
+<section class="col o1">
+  <header>1 · Arial (actual)<small>Sistema; sin carga adicional</small></header>
+  <div class="dark">
+    <h2>Dumplings <em>hechos en casa.</em></h2>
+    <p class="intro">¿Se te antojaron unos dumplings? Explora la carta y haz tu pedido por WhatsApp.</p>
+    <p class="small">Calle Mangos #10, entre Palmas y Naranjos, Los Naranjos.<br>Martes a domingo, de 12:00 p. m. a 7:40 p. m.</p>
+  </div>
+  <div class="light">
+    <div class="row"><b>Dumplings de puerco</b><span class="price">$129</span></div>
+    <p class="sub">12 piezas por orden. Al vapor según la receta de la casa.</p>
+    <div class="row"><b>Fideos con dumplings</b><span class="price">Desde $139</span></div>
+    <p class="sub">Elige entre 4, 6, 8 o 10 piezas</p>
+    <div class="row"><b>Shiori Bao con queso</b><span class="price">$139</span></div>
+    <p class="sub">6 piezas · Válidas de martes a viernes.</p>
+    <div class="total"><span>Total del pedido</span><strong>$445 MXN</strong></div>
+    <p class="small">Tu mensaje estará listo para revisarlo y enviarlo.</p>
+    <p class="small">Indicaciones para tu pedido (opcional) — Ej. Poca salsa de soya o chile aparte</p>
+    <p class="nums">áéíóú ñ ü ¿? ¡! $ 0123456789</p>
+    <p class="nums t">$129 $149 $159 $1,189 (cifras tabulares)</p>
+  </div>
+</section>
+
+<section class="col o2">
+  <header>2 · Figtree<small>Contemporánea, geométrica y cálida · OFL · variable 300–900</small></header>
+  <div class="dark">
+    <h2>Dumplings <em>hechos en casa.</em></h2>
+    <p class="intro">¿Se te antojaron unos dumplings? Explora la carta y haz tu pedido por WhatsApp.</p>
+    <p class="small">Calle Mangos #10, entre Palmas y Naranjos, Los Naranjos.<br>Martes a domingo, de 12:00 p. m. a 7:40 p. m.</p>
+  </div>
+  <div class="light">
+    <div class="row"><b>Dumplings de puerco</b><span class="price">$129</span></div>
+    <p class="sub">12 piezas por orden. Al vapor según la receta de la casa.</p>
+    <div class="row"><b>Fideos con dumplings</b><span class="price">Desde $139</span></div>
+    <p class="sub">Elige entre 4, 6, 8 o 10 piezas</p>
+    <div class="row"><b>Shiori Bao con queso</b><span class="price">$139</span></div>
+    <p class="sub">6 piezas · Válidas de martes a viernes.</p>
+    <div class="total"><span>Total del pedido</span><strong>$445 MXN</strong></div>
+    <p class="small">Tu mensaje estará listo para revisarlo y enviarlo.</p>
+    <p class="small">Indicaciones para tu pedido (opcional) — Ej. Poca salsa de soya o chile aparte</p>
+    <p class="nums">áéíóú ñ ü ¿? ¡! $ 0123456789</p>
+    <p class="nums t">$129 $149 $159 $1,189 (cifras tabulares)</p>
+  </div>
+</section>
+
+<section class="col o3">
+  <header>3 · Zen Kaku Gothic New<small>Gótica de herencia japonesa, con carácter · OFL · 300/400/500/700/900</small></header>
+  <div class="dark">
+    <h2>Dumplings <em>hechos en casa.</em></h2>
+    <p class="intro">¿Se te antojaron unos dumplings? Explora la carta y haz tu pedido por WhatsApp.</p>
+    <p class="small">Calle Mangos #10, entre Palmas y Naranjos, Los Naranjos.<br>Martes a domingo, de 12:00 p. m. a 7:40 p. m.</p>
+  </div>
+  <div class="light">
+    <div class="row"><b>Dumplings de puerco</b><span class="price">$129</span></div>
+    <p class="sub">12 piezas por orden. Al vapor según la receta de la casa.</p>
+    <div class="row"><b>Fideos con dumplings</b><span class="price">Desde $139</span></div>
+    <p class="sub">Elige entre 4, 6, 8 o 10 piezas</p>
+    <div class="row"><b>Shiori Bao con queso</b><span class="price">$139</span></div>
+    <p class="sub">6 piezas · Válidas de martes a viernes.</p>
+    <div class="total"><span>Total del pedido</span><strong>$445 MXN</strong></div>
+    <p class="small">Tu mensaje estará listo para revisarlo y enviarlo.</p>
+    <p class="small">Indicaciones para tu pedido (opcional) — Ej. Poca salsa de soya o chile aparte</p>
+    <p class="nums">áéíóú ñ ü ¿? ¡! $ 0123456789</p>
+    <p class="nums t">$129 $149 $159 $1,189 (cifras tabulares)</p>
+  </div>
+</section>
+
+</div>
+<p class="note">Qué mirar: (1) lectura de descripciones de 14–16 px en móvil; (2) forma de «$» y de los números en precios; (3) acentos y signos «¿ ¡»; (4) cómo conviven con Shojumaru (título) y Chakra Petch (total); (5) si las «cifras tabulares» se alinean (la última línea de cada columna): si no cambian de ancho, esa fuente no las soporta o el navegador no las aplicó. El texto en chino (饺子, 餃子) del sitio no depende de la tipografía de cuerpo.</p>
+</body>
+</html>

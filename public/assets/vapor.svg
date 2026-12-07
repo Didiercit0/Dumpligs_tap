@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 100" preserveAspectRatio="none">
+ <defs><linearGradient id="mist" x2=".3" y2="1"><stop stop-color="#fffdf5" stop-opacity=".05"/><stop offset=".43" stop-color="#fffdf5"/><stop offset=".85" stop-color="#fff4de" stop-opacity=".85"/><stop offset="1" stop-color="#fff4de" stop-opacity="0"/></linearGradient></defs>
+ <path d="M13 100C31 80 6 63 10 48S35 21 19 0C46 21 20 40 20 52S40 83 13 100Z" fill="url(#mist)" stroke="#ba9777" stroke-opacity=".19" stroke-width="1.5"/>
+</svg>

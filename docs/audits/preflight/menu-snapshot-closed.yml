@@ -1,0 +1,54 @@
+- generic [ref=f1e2]:
+  - link "Saltar a la carta" [ref=f1e3] [cursor=pointer]:
+    - /url: "#carta"
+  - banner [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - link "Dumplings Tap, inicio" [ref=f1e6] [cursor=pointer]:
+        - /url: ./
+        - generic [ref=f1e7]:
+          - generic [ref=f1e8]: Dumplings
+          - generic [ref=f1e9]: Tap
+      - generic [ref=f1e10]:
+        - link "Mi pedido 0" [ref=f1e11] [cursor=pointer]:
+          - /url: "#pedido"
+          - text: Mi pedido
+          - generic [ref=f1e12]: "0"
+        - group [ref=f1e13]:
+          - generic "Información" [ref=f1e14] [cursor=pointer]
+  - main [ref=f1e15]:
+    - group [ref=f1e17]:
+      - generic "Abrir la carta de Dumplings Tap" [ref=f1e18] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f1e19]:
+          - generic [ref=f1e20]: 餃子
+          - generic [ref=f1e21]: Recién salido del vapor
+        - generic [aria-hidden] [ref=f1e25]: Toca o desliza hacia abajo
+      - option "Al vapor · $129" [selected]
+      - option "Fritos · $148"
+      - option "Hervidos · $148"
+      - option "Al vapor · $149" [selected]
+      - option "Fritos · $168"
+      - option "Hervidos · $168"
+      - option "Al vapor · $149" [selected]
+      - option "Fritos · $168"
+      - option "Hervidos · $168"
+      - option "Al vapor · $149" [selected]
+      - option "Fritos · $168"
+      - option "Hervidos · $168"
+      - option "Al vapor · $159" [selected]
+      - option "Fritos · $178"
+      - option "Hervidos · $178"
+      - option "4 dumplings · $139" [selected]
+      - option "6 dumplings · $159"
+      - option "8 dumplings · $189"
+      - option "10 dumplings · $219"
+      - option "4 dumplings · $199" [selected]
+      - option "6 dumplings · $219"
+      - option "8 dumplings · $239"
+      - option "10 dumplings · $259"
+      - option "10 piezas · $119" [selected]
+      - option "20 piezas · $209"
+      - option "30 piezas · $299"
+      - option "40 piezas · $389"
+      - option "2 ramen · $349" [selected]
+      - option "3 ramen · $509"
+      - option "4 ramen · $659"

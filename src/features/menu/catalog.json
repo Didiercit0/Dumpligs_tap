@@ -1,0 +1,484 @@
+[
+  {
+    "id": "dumplings",
+    "nav": "Dumplings",
+    "title": "Dumplings",
+    "note": "12 piezas por orden. Al vapor según la receta de la casa.",
+    "image": "/assets/platillos/dumplings-mixtos.webp",
+    "dishes": [
+      {
+        "name": "Dumplings de puerco",
+        "product": "Dumplings de puerco · 12 piezas",
+        "description": "",
+        "price": 129,
+        "options": [
+          {
+            "label": "Al vapor",
+            "price": 129
+          },
+          {
+            "label": "Fritos",
+            "price": 148
+          },
+          {
+            "label": "Hervidos",
+            "price": 148
+          }
+        ]
+      },
+      {
+        "name": "Dumplings de pollo",
+        "product": "Dumplings de pollo · 12 piezas",
+        "description": "",
+        "price": 149,
+        "options": [
+          {
+            "label": "Al vapor",
+            "price": 149
+          },
+          {
+            "label": "Fritos",
+            "price": 168
+          },
+          {
+            "label": "Hervidos",
+            "price": 168
+          }
+        ]
+      },
+      {
+        "name": "Dumplings de res",
+        "product": "Dumplings de res · 12 piezas",
+        "description": "",
+        "price": 149,
+        "options": [
+          {
+            "label": "Al vapor",
+            "price": 149
+          },
+          {
+            "label": "Fritos",
+            "price": 168
+          },
+          {
+            "label": "Hervidos",
+            "price": 168
+          }
+        ]
+      },
+      {
+        "name": "Dumplings de camarón",
+        "product": "Dumplings de camarón · 12 piezas",
+        "description": "",
+        "price": 149,
+        "options": [
+          {
+            "label": "Al vapor",
+            "price": 149
+          },
+          {
+            "label": "Fritos",
+            "price": 168
+          },
+          {
+            "label": "Hervidos",
+            "price": 168
+          }
+        ]
+      },
+      {
+        "name": "Dumplings mixtos",
+        "product": "Dumplings mixtos · 12 piezas",
+        "description": "",
+        "price": 159,
+        "options": [
+          {
+            "label": "Al vapor",
+            "price": 159
+          },
+          {
+            "label": "Fritos",
+            "price": 178
+          },
+          {
+            "label": "Hervidos",
+            "price": 178
+          }
+        ],
+        "image": "/assets/platillos/dumplings-mixtos.webp"
+      }
+    ]
+  },
+  {
+    "id": "ramen",
+    "nav": "Ramen",
+    "title": "Ramen convencional",
+    "note": "Elige tu proteína.",
+    "image": "/assets/platillos/ramen-mixto.webp",
+    "dishes": [
+      {
+        "name": "Ramen mixto",
+        "product": "Ramen mixto",
+        "description": "",
+        "price": 189,
+        "options": [],
+        "image": "/assets/platillos/ramen-mixto.webp"
+      },
+      {
+        "name": "Ramen de puerco",
+        "product": "Ramen de puerco",
+        "description": "",
+        "price": 209,
+        "options": []
+      },
+      {
+        "name": "Ramen de costilla de puerco",
+        "product": "Ramen de costilla de puerco",
+        "description": "",
+        "price": 209,
+        "options": []
+      },
+      {
+        "name": "Ramen de lomo de cerdo",
+        "product": "Ramen de lomo de cerdo",
+        "description": "",
+        "price": 209,
+        "options": []
+      },
+      {
+        "name": "Ramen de pollo",
+        "product": "Ramen de pollo",
+        "description": "",
+        "price": 209,
+        "options": []
+      },
+      {
+        "name": "Ramen de pollo empanizado",
+        "product": "Ramen de pollo empanizado",
+        "description": "",
+        "price": 219,
+        "options": []
+      },
+      {
+        "name": "Ramen de res",
+        "product": "Ramen de res",
+        "description": "",
+        "price": 209,
+        "options": []
+      },
+      {
+        "name": "Ramen de res empanizada",
+        "product": "Ramen de res empanizada",
+        "description": "",
+        "price": 219,
+        "options": []
+      },
+      {
+        "name": "Ramen de camarón",
+        "product": "Ramen de camarón",
+        "description": "",
+        "price": 209,
+        "options": []
+      },
+      {
+        "name": "Ramen de camarón empanizado",
+        "product": "Ramen de camarón empanizado",
+        "description": "",
+        "price": 219,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "paquetes",
+    "nav": "Paquetes",
+    "title": "Fideos y paquetes",
+    "note": "",
+    "image": "/assets/platillos/fideos-mesa.webp",
+    "dishes": [
+      {
+        "name": "Fideos con dumplings",
+        "product": "Fideos con dumplings",
+        "description": "",
+        "price": 139,
+        "options": [
+          {
+            "label": "4 dumplings",
+            "price": 139
+          },
+          {
+            "label": "6 dumplings",
+            "price": 159
+          },
+          {
+            "label": "8 dumplings",
+            "price": 189
+          },
+          {
+            "label": "10 dumplings",
+            "price": 219
+          }
+        ],
+        "image": "/assets/platillos/fideos-con-dumplings.webp"
+      },
+      {
+        "name": "Fideos salteados",
+        "product": "Fideos salteados",
+        "description": "Con carnes mixtas y 8 dumplings.",
+        "price": 239,
+        "options": [],
+        "image": "/assets/platillos/fideos-salteados-kafeto-240.webp"
+      },
+      {
+        "name": "Fideos Buldak",
+        "product": "Fideos Buldak",
+        "description": "Con queso, carnes mixtas y dumplings.",
+        "price": 199,
+        "options": [
+          {
+            "label": "4 dumplings",
+            "price": 199
+          },
+          {
+            "label": "6 dumplings",
+            "price": 219
+          },
+          {
+            "label": "8 dumplings",
+            "price": 239
+          },
+          {
+            "label": "10 dumplings",
+            "price": 259
+          }
+        ],
+        "image": "/assets/platillos/fideos-buldak.webp"
+      },
+      {
+        "name": "Fideo supremo",
+        "product": "Fideo supremo",
+        "description": "Fideos con carnes mixtas, camarón y verduras salteadas en salsa especial de la casa.",
+        "price": 259,
+        "options": [],
+        "image": "/assets/platillos/fideo-supremo.webp"
+      },
+      {
+        "name": "Shiori Bao + Bulltap",
+        "product": "Shiori Bao + Bulltap",
+        "description": "5 piezas de Shiori Bao y 10 de Bulltap.",
+        "price": 129,
+        "options": [],
+        "image": "/assets/platillos/shiori-bao-bulltap-casa-240.webp"
+      }
+    ]
+  },
+  {
+    "id": "especialidades",
+    "nav": "Especialidades",
+    "title": "Especialidades",
+    "note": "",
+    "image": "/assets/platillos/shiori-bao.webp",
+    "dishes": [
+      {
+        "name": "Shiori Bao",
+        "product": "Shiori Bao",
+        "description": "6 piezas",
+        "price": 89,
+        "options": [],
+        "image": "/assets/platillos/shiori-bao.webp"
+      },
+      {
+        "name": "Shiori Bao con queso",
+        "product": "Shiori Bao con queso",
+        "description": "6 piezas",
+        "price": 139,
+        "options": []
+      },
+      {
+        "name": "Kushiagues de queso",
+        "product": "Kushiagues de queso",
+        "description": "3 piezas",
+        "price": 99,
+        "options": [],
+        "image": "/assets/platillos/kushiagues.webp"
+      },
+      {
+        "name": "Kushiagues de camarón con queso",
+        "product": "Kushiagues de camarón con queso",
+        "description": "3 piezas",
+        "price": 129,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "complementos",
+    "nav": "Complementos",
+    "title": "Complementos",
+    "note": "",
+    "image": "/assets/platillos/fideo-chino.webp",
+    "dishes": [
+      {
+        "name": "Buldak",
+        "product": "Buldak",
+        "description": "",
+        "price": 79,
+        "options": [],
+        "image": "/assets/platillos/buldak.webp"
+      },
+      {
+        "name": "Fideo chino",
+        "product": "Fideo chino",
+        "description": "",
+        "price": 79,
+        "options": [],
+        "image": "/assets/platillos/fideo-chino.webp"
+      },
+      {
+        "name": "Bulltap",
+        "product": "Bulltap",
+        "description": "12 piezas",
+        "price": 69,
+        "options": []
+      },
+      {
+        "name": "Huevo estrellado",
+        "product": "Huevo estrellado",
+        "description": "",
+        "price": 12,
+        "options": []
+      },
+      {
+        "name": "Caldo extra",
+        "product": "Caldo extra",
+        "description": "",
+        "price": 19,
+        "options": []
+      },
+      {
+        "name": "Cambio de fideos a Buldak",
+        "product": "Cambio de fideos a Buldak",
+        "description": "",
+        "price": 19,
+        "options": []
+      },
+      {
+        "name": "Salsa espesa",
+        "product": "Salsa espesa",
+        "description": "",
+        "price": 19,
+        "options": []
+      },
+      {
+        "name": "Pepino oriental",
+        "product": "Pepino oriental",
+        "description": "",
+        "price": 19,
+        "options": []
+      },
+      {
+        "name": "Salsas adicionales",
+        "product": "Salsas adicionales",
+        "description": "",
+        "price": 19,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "bebidas",
+    "nav": "Bebidas",
+    "title": "Bebidas",
+    "note": "",
+    "image": "/assets/platillos/te-helado-v2.webp",
+    "dishes": [
+      {
+        "name": "Refresco",
+        "product": "Refresco",
+        "description": "",
+        "price": 35,
+        "options": [],
+        "image": "/assets/platillos/refresco-v2.webp"
+      },
+      {
+        "name": "Agua pura",
+        "product": "Agua pura",
+        "description": "",
+        "price": 20,
+        "options": [],
+        "image": "/assets/platillos/agua-pura-v2.webp"
+      },
+      {
+        "name": "Agua de sabor natural",
+        "product": "Agua de sabor natural",
+        "description": "",
+        "price": 25,
+        "options": [],
+        "image": "/assets/platillos/agua-sabor-v2.webp"
+      },
+      {
+        "name": "Té helado",
+        "product": "Té helado",
+        "description": "",
+        "price": 25,
+        "options": [],
+        "image": "/assets/platillos/te-helado-v2.webp"
+      }
+    ]
+  },
+  {
+    "id": "promos",
+    "nav": "Promos",
+    "title": "Promociones",
+    "note": "Válidas de martes a viernes.",
+    "image": "/assets/platillos/ramen-para-compartir.webp",
+    "dishes": [
+      {
+        "name": "Promo de dumplings mixtos",
+        "product": "Promo de dumplings mixtos",
+        "description": "",
+        "price": 119,
+        "options": [
+          {
+            "label": "10 piezas",
+            "price": 119
+          },
+          {
+            "label": "20 piezas",
+            "price": 209
+          },
+          {
+            "label": "30 piezas",
+            "price": 299
+          },
+          {
+            "label": "40 piezas",
+            "price": 389
+          }
+        ],
+        "image": "/assets/platillos/dumplings-mixtos.webp"
+      },
+      {
+        "name": "Promo de ramen mixto",
+        "product": "Promo de ramen mixto",
+        "description": "",
+        "price": 349,
+        "options": [
+          {
+            "label": "2 ramen",
+            "price": 349
+          },
+          {
+            "label": "3 ramen",
+            "price": 509
+          },
+          {
+            "label": "4 ramen",
+            "price": 659
+          }
+        ],
+        "image": "/assets/platillos/ramen-para-compartir.webp"
+      }
+    ]
+  }
+]

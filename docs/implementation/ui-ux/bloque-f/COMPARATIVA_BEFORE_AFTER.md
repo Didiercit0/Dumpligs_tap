@@ -1,0 +1,15 @@
+# Bloque F · Before / After
+
+| Elemento | Before | After | Impacto |
+|---|---|---|---|
+| Foto, marco y texto del hero | La fotografía principal se descubría tras montar Vue. | El HTML anuncia el mismo `srcset` y `sizes` que el hero. El límite de ancho en escritorio se ajusta a su render. | LCP local a CPU ×4 de 1220 a 584 ms. [Móvil](screenshots/after/390x844-home.png) · [Escritorio](screenshots/after/1920x1080-home.png) |
+| Destacados de portada | Cargaban los WebP de origen aunque la tarjeta midiera cerca de 350 px. | Seis derivadas en total, tres para la portada y tres para la cubierta, elegibles según tamaño y DPR. | Menos transferencia. Las imágenes y textos siguen en sus mismas posiciones. [Antes](screenshots/before/390-dpr2-destacados.png) · [Después](screenshots/after/390-dpr2-destacados.png) |
+| Primera entrada de la vaporera | Tres WebP de 510 202 bytes de archivo. | Tres variantes compactas de 150 680 bytes, con los originales como candidatos de alta densidad. | Mano, textura, transparencias y dumplings preservados. [Antes](screenshots/before/390-dpr2-apertura.png) · [Después](screenshots/after/390-dpr2-apertura.png) |
+| Acceso directo | Se solicitaban los WebP aunque la cubierta estuviera oculta por `instant`. | La cubierta directa conserva su estructura, sin montar el grupo de imágenes ni canvas ocultos. | La carta por hash redujo 882 633 bytes y cinco solicitudes iniciales. |
+| Destacados de carta | Las tres fotografías podían empezar a descargar juntas. | Solo la primera se monta al inicio. Las otras se solicitan al visitar cada diapositiva y la previa sostiene la transición. | Se verificaron 1 imagen inicial y 3 después de recorrer el carrusel, con el manejo manual conservado. |
+| Video de La casa | El MP4 tenía `preload="none"`, pero el póster se solicitaba durante la carga inicial. | El póster se prepara al aproximarse a 300 px del viewport. El MP4 conserva su interacción de reproducción. | No hubo video ni póster en la transferencia inicial en el caso comprobado. [Antes](screenshots/before/390-dpr2-casa.png) · [Después](screenshots/after/390-dpr2-casa.png) |
+| Estilos de carta | Repetición de crema, papel y texto por control. | Tokens existentes y tres tokens de texto limitados a `.storefront`. | 16 comprobaciones de estilos computados coincidieron. [Antes](screenshots/before/390-ticket.png) · [Después](screenshots/after/390-ticket.png) |
+| Texto al 200 % | El botón del banner alcanzaba las flechas y algunos nombres de cocción excedían el chip. | La rejilla del banner permite una columna y los chips pasan a otra fila cuando el texto lo necesita. | Se verificaron seis anchos sin colisiones. [Banner](screenshots/after/390-texto-200-banner.png) · [Chips](screenshots/after/390-texto-200-chips.png) |
+| Tipografía | Arial, Shojumaru y Chakra Petch con la muestra comparativa en documentación. | Las mismas familias y archivos. Figtree sigue como candidata pendiente de aprobación. | Sin fuentes nuevas, cambios de identidad o aumento de transferencia tipográfica. |
+
+[Rendimiento](VALIDACION_RENDIMIENTO.md) · [Regresiones](VALIDACION_REGRESIONES.md) · [Inventario de recursos](INVENTARIO_RECURSOS.md)

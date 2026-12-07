@@ -1,0 +1,1326 @@
+.menu-control {
+  margin-top: 15px
+}
+
+.choose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px
+}
+
+.choose select,
+.choose button,
+.qty button {
+  min-height: 44px;
+  padding: 6px 12px;
+  font: 700 1rem var(--brand-font);
+  border: 1px solid #976b51;
+  border-radius: 8px
+}
+
+.choose select {
+  background: #fff7e8;
+  color: #241811;
+  color-scheme: light
+}
+
+.choose button,
+.qty button {
+  background: #36231d;
+  color: #fff3df;
+  cursor: pointer
+}
+
+.storefront .ticket {
+  max-width: 52rem;
+  margin: clamp(24px, 6vw, 56px) auto 24px;
+  padding: clamp(18px, 4vw, 40px);
+  border-radius: 16px;
+  background: #fff8ed;
+  color: var(--menu-text);
+  /* The page declares color-scheme: dark; the paper ticket renders its native controls light. */
+  color-scheme: light;
+  text-align: left;
+  scroll-margin-top: 16px;
+}
+
+.ticket h2 {
+  margin: 0 0 16px;
+  color: inherit;
+  font-size: clamp(1.8rem, 4vw, 2.65rem);
+}
+
+.ticket ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ticket li {
+  display: flex;
+  /* The quantity control drops below the name instead of squeezing it when text is enlarged. */
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px;
+}
+
+.ticket-item {
+  display: grid;
+  flex: 1 1 6rem;
+  min-width: 0;
+  gap: 4px;
+  overflow-wrap: break-word;
+}
+
+.ticket-item span {
+  color: var(--ticket-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  border-radius: 999px;
+  background: #f1e4d1;
+}
+
+.qty-value {
+  min-width: 2ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket .qty button {
+  min-width: 44px;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #52352a;
+}
+
+.ticket .qty button:hover {
+  background: #e7d4ba;
+}
+
+.ticket-options {
+  min-inline-size: 0;
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.ticket-options legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.order-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 8px;
+}
+
+.order-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid #ceb69f;
+  border-radius: 10px;
+  background: #fffdf7;
+  cursor: pointer;
+  transition: border-color 140ms, background-color 140ms;
+}
+
+.order-option:has(input:checked) {
+  border-color: var(--deep);
+  background: #f6e4d1;
+  box-shadow: inset 0 0 0 1px var(--deep);
+}
+
+/* Still a native radio (same semantics, keyboard and touch), drawn so that "off" is an empty
+   ring and "on" is a ring with a dot: the two states no longer read alike. */
+.order-option input {
+  appearance: none;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  border: 2px solid #674a39;
+  border-radius: 50%;
+  background: #fffdf7;
+  cursor: pointer;
+  transition: border-color 140ms;
+}
+
+.order-option input:checked {
+  border-color: var(--deep);
+  background: radial-gradient(circle, var(--deep) 0 5px, transparent 5.5px), #fffdf7;
+}
+
+.order-option:has(input:focus-visible) {
+  outline: 3px solid var(--deep);
+  outline-offset: 2px;
+}
+
+.order-option input:focus-visible {
+  outline: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .order-option:hover {
+    background: var(--paper);
+  }
+
+  .order-option:hover input:not(:checked) {
+    border-color: var(--deep);
+  }
+}
+
+/* Validation: a persistent message beside the control, with an icon and text (not colour alone). */
+.ticket-options[data-invalid] .order-option:not(:has(input:checked)) {
+  border-color: var(--deep);
+}
+
+.ticket-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--deep);
+  border-radius: 10px;
+  background: #f6e4d1;
+  color: #782a20;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ticket-error-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--deep);
+  color: var(--cream);
+  font: 800 .9rem/1 var(--brand-font);
+}
+
+.order-option strong,
+.pickup-address,
+.order-option small {
+  display: block;
+  line-height: 1.4;
+}
+
+.pickup-address,
+.order-option small {
+  margin-top: 4px;
+  color: var(--ticket-secondary);
+}
+
+.pickup-address { font-size: .9rem }
+.order-option small { font-size: .82rem }
+
+.ticket-instructions {
+  display: grid;
+  gap: 7px;
+  margin-block-start: 18px;
+}
+
+.ticket-instructions label {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ticket-instructions label span {
+  color: var(--ticket-secondary);
+  font-weight: 400;
+  font-size: .9rem;
+}
+
+.ticket-instructions textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px 12px;
+  border: 1px solid #cbb299;
+  border-radius: 10px;
+  color: var(--menu-text);
+  background: #fffdf7;
+  color-scheme: light;
+  font: 1rem/1.45 var(--sans);
+  resize: vertical;
+}
+
+.ticket-instructions textarea::placeholder {
+  color: #765f50;
+}
+
+#delivery-address {
+  min-height: 64px;
+}
+
+#delivery-address[aria-invalid="true"] {
+  border-color: var(--deep);
+}
+
+#delivery-error,
+#delivery-help {
+  margin: 0;
+}
+
+#delivery-help {
+  color: var(--ticket-secondary);
+  font-size: .9rem;
+}
+
+.ticket-actions {
+  display: grid;
+  gap: 14px 24px;
+  margin-top: 18px;
+}
+
+.ticket-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  color: var(--ticket-secondary);
+  font-weight: 700;
+}
+
+#order-total {
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  color: var(--menu-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-shipping {
+  flex-basis: 100%;
+  margin-block-start: 4px;
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+#checkout {
+  width: 100%;
+  min-height: 48px;
+  padding-inline: 16px;
+  border-radius: 10px;
+  background: #365749;
+  color: #fff8ed;
+  cursor: pointer;
+}
+
+#checkout:not(:disabled):hover {
+  background: #294639;
+}
+
+#checkout:disabled {
+  background: #ece0cf;
+  color: var(--ticket-secondary);
+  cursor: default;
+}
+
+.ticket-checkout p {
+  margin: 6px 0 0;
+  color: var(--ticket-secondary);
+  font-size: .85rem;
+  line-height: 1.4;
+}
+
+.ticket :focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px;
+}
+
+#feedback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 42rem) {
+  .ticket-actions {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .ticket-total {
+    display: grid;
+    gap: 0;
+  }
+}
+
+.order-dock {
+  position: fixed;
+  z-index: 4;
+  bottom: 14px;
+  right: 16px;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 30px;
+  padding: 12px 17px;
+  box-shadow: 0 5px 18px #0008;
+  font-weight: 700
+}
+
+.order-dock[hidden] {
+  display: none
+}
+
+
+
+.menu-main {
+  padding-bottom: 85px
+}
+
+/* The table, lid and menu share a continuous paper surface. */
+.storefront {
+  --menu-gutter: clamp(12px, 3vw, 32px);
+  --menu-text: #302019;
+  --ticket-secondary: #674a39;
+  --option-text: #553126;
+  background: #f6ecd9;
+  color: var(--menu-text)
+}
+
+.storefront .site-header {
+  background: #201714;
+  color: #fff1da;
+  border: 0
+}
+
+.storefront .nav {
+  width: min(calc(100% - 2 * var(--menu-gutter)), 76rem);
+  gap: clamp(6px, 2vw, 24px);
+  min-height: 64px;
+  /* Fits on one row at normal text size; with a larger browser font size it wraps instead of overflowing. */
+  flex-wrap: wrap;
+  padding: 7px 0
+}
+
+.storefront .nav .brand-mark {
+  width: 64px
+}
+
+.storefront .nav .brand {
+  gap: 7px
+}
+
+.storefront .nav .brand-name {
+  font-size: 1rem
+}
+
+.storefront .nav .header-order {
+  background: var(--deep);
+  color: var(--cream);
+  border: 0;
+  padding: 8px;
+  font-size: .93rem;
+  /* "Mi pedido N" is one line at every width; the header makes room elsewhere. */
+  white-space: nowrap;
+  flex: none
+}
+
+.storefront .nav .header-order:is(:focus-visible, :active) {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .storefront .nav .header-order:hover {
+    background: var(--cream);
+    color: var(--ink);
+  }
+}
+
+.storefront .menu-main {
+  position: relative;
+  background: radial-gradient(ellipse 80% 430px at 50% 210px, #fff8eb, transparent), #f6ecd9;
+  padding: clamp(36px, 6vh, 68px) 0 40px
+}
+
+.storefront .menu-main>.wrap {
+  width: min(calc(100% - 2 * var(--menu-gutter)), 76rem)
+}
+
+.storefront .menu-book {
+  max-width: none;
+  border: 0;
+  background: transparent;
+}
+
+.storefront h1 {
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  line-height: .94;
+  margin: 0
+}
+
+.storefront h1 em {
+  color: #a83327
+}
+
+.storefront .menu-control {
+  margin-top: 17px;
+  font: 700 1.05rem/1.35 var(--brand-font);
+  color: #8b2a20;
+  border-bottom: 2px solid #ac4932;
+  padding: 6px 0
+}
+
+.storefront .menu-content {
+  padding: 12px 0 4px
+}
+
+.storefront .menu-categories {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-start;
+  flex-wrap: wrap
+}
+
+.storefront .menu-categories a {
+  border: 0;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 5px
+}
+
+.storefront .menu-section {
+  padding: 25px 0;
+  text-align: left
+}
+
+.storefront .menu-section dl>div+div {
+  border-top: 1px dotted #bc9c82;
+  padding-top: 15px
+}
+
+.storefront .choose select {
+  border: 0;
+  border-bottom: 1px solid #a88d71;
+  border-radius: 0;
+  background: transparent
+}
+
+.storefront .choose button {
+  border: 0;
+  background: #933326;
+  border-radius: 25px;
+  padding-inline: 18px
+}
+
+
+
+.storefront .ticket:has(#checkout:disabled):not(:target) {
+  display: none
+}
+
+.storefront .order-dock {
+  background: #832b21;
+  color: white
+}
+
+
+.storefront .location,
+.storefront footer {
+  background: #201714;
+  color: var(--cream)
+}
+
+.storefront .location-map {
+  border: 0;
+  padding: 0
+}
+
+.storefront .menu-main summary:focus-visible {
+  outline: 2px dashed #963525;
+  outline-offset: 0
+}
+
+@media(prefers-reduced-motion:no-preference) {
+@media(max-width:700px), (pointer:coarse) {
+.order-dock:not([hidden]) {
+      animation: cart-appear .25s ease-out
+    }
+
+@keyframes cart-appear {
+      from {
+        opacity: .35;
+        transform: translateY(9px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+}
+}
+
+.choose button {
+  min-width: 7rem;
+  touch-action: manipulation
+}
+
+.order-dock {
+  bottom: max(14px, env(safe-area-inset-bottom))
+}
+
+.storefront .menu-content h1 {
+  margin: 0 0 32px;
+  padding-top: 20px
+}
+
+
+.storefront .menu-content {
+  padding-top: 0
+}
+
+[data-count] {
+  display: inline-block
+}
+
+.carta-index {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 6px;
+  overflow-x: auto;
+  scroll-padding-inline: 4px;
+  margin-top: 8px;
+  padding: 4px;
+  background: var(--paper);
+  scrollbar-width: none
+}
+
+.carta-index a {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 10px clamp(10px, 1.4vw, 18px);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 140ms, color 140ms;
+}
+
+.carta-index a:active:not([aria-current="true"]) {
+  background: var(--cream);
+  color: var(--deep);
+  box-shadow: inset 0 0 0 2px var(--deep);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .carta-index a:hover:not([aria-current="true"]) {
+    background: var(--cream);
+    color: var(--deep);
+    box-shadow: inset 0 0 0 2px var(--deep);
+  }
+}
+
+.carta-index a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.carta-index a[aria-current="true"] {
+  background: var(--deep);
+  color: var(--cream);
+}
+
+.carta-section {
+  scroll-margin-top: 65px;
+  padding: clamp(24px, 4vw, 46px) clamp(5px, 2vw, 28px) 0;
+  text-align: left
+}
+
+.carta-section header {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.5vw, 22px)
+}
+
+.carta-section header > div {
+  min-width: 0;
+}
+
+.carta-section header img {
+  flex: none;
+  width: clamp(74px, 18vw, 164px);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px
+}
+
+.carta-section h2 {
+  /* Capped by the viewport too, so a larger browser font size cannot push the word past the screen. */
+  font-size: min(clamp(1.55rem, 5vw, 3rem), 9vw);
+  overflow-wrap: break-word;
+  margin: 0;
+  line-height: 1.05
+}
+
+.carta-section header p,
+.dish p {
+  margin: 5px 0 0;
+  color: #655040;
+  line-height: 1.4
+}
+
+.carta-section ul {
+  display: grid;
+  gap: 8px clamp(28px, 5vw, 64px);
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0
+}
+
+.dish {
+  /* Name, description and price on top; options (chips) and the add/quantity control below. */
+  --dish-control-w: min(8.25rem, 42vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 6px 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e6d6bf
+}
+
+.dish-main {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(7px, 1.5vw, 14px);
+  min-width: 0;
+}
+
+.dish-main img {
+  flex: none;
+  width: clamp(46px, 13vw, 72px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #211714;
+}
+
+#bebidas .dish-main img {
+  width: clamp(58px, 16vw, 84px);
+}
+
+#bebidas header img {
+  aspect-ratio: 1;
+}
+
+.dish h3 {
+  margin: 0;
+  font: 700 1.06rem/1.25 var(--brand-font);
+  overflow-wrap: break-word
+}
+
+.dish p {
+  font-size: .94rem
+}
+
+.dish-price {
+  color: #933326;
+  text-align: right;
+  /* Same size and line height as the name, so both sit on the same first line. */
+  font-size: 1.06rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums
+}
+
+.dish-variant {
+  position: relative;
+  display: grid;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  color: #7e3328;
+}
+
+.dish-variant::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 14px;
+  top: calc(50% - 5px);
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+.dish-variant select {
+  appearance: none;
+  color-scheme: light;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 34px 8px 12px;
+  background: var(--cream);
+  border: 1px solid #d7b394;
+  border-radius: 10px;
+  color: var(--option-text);
+  font: 700 .94rem/1.25 var(--brand-font);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.dish-variant select:is(:hover, :open) {
+  background: #f3e1c8;
+  border-color: #984b3a;
+}
+
+.dish-variant select:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px;
+}
+
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  .dish-variant select,
+  .dish-variant select::picker(select) {
+    appearance: base-select;
+  }
+
+  .dish-variant select::picker-icon {
+    display: none;
+  }
+
+  .dish-variant:has(select:open)::after {
+    top: calc(50% - 1px);
+    rotate: 225deg;
+  }
+
+  .dish-variant select::picker(select) {
+    margin-block: 6px;
+    padding: 5px;
+    border: 1px solid #d7b394;
+    border-radius: 12px;
+    background: #fff9ec;
+    color: var(--option-text);
+    box-shadow: 0 8px 20px #42201524;
+    font: 700 .94rem/1.25 var(--brand-font);
+  }
+
+  .dish-variant option {
+    min-height: 44px;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 7px;
+  }
+
+  .dish-variant option:checked {
+    background: #f1daca;
+    color: #782a20;
+  }
+
+  .dish-variant option:is(:hover, :focus-visible) {
+    background: #efd3b8;
+    color: #632218;
+  }
+
+  .dish-variant option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+  }
+}
+
+/* "Agregar": a button with a visible container (outlined in the brand deep red), a fixed minimum width so
+   "+ Agregar" and "✓ Agregado" never shift the row, and an immediate pressed/added response. */
+/* The control area: "Agregar" and the quantity control share one footprint, so swapping them never moves the row. */
+.dish-action {
+  grid-column: 1 / -1;
+  justify-self: end;
+  display: flex
+}
+
+.add-dish {
+  white-space: nowrap;
+  /* Also bounded by the viewport so a larger browser font size cannot squeeze the row. */
+  width: var(--dish-control-w);
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--deep);
+  background: transparent;
+  border: 2px solid var(--deep);
+  border-radius: 8px;
+  font: 700 .9375rem/1.2 var(--brand-font);
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms, color 140ms, transform 140ms cubic-bezier(.23, 1, .32, 1)
+}
+
+.add-dish:active {
+  transform: scale(.97)
+}
+
+/* Quantity control: [ − ] N [ + ], filled in the brand's deep red, same 44px height as "Agregar". */
+.dish-qty {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  width: var(--dish-control-w);
+  min-height: 44px;
+  border-radius: 8px;
+  background: var(--deep);
+  color: var(--cream)
+}
+
+.dish-qty button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: 700 1.25rem/1 var(--brand-font);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms, transform 140ms cubic-bezier(.23, 1, .32, 1)
+}
+
+.dish-qty button:active {
+  transform: scale(.97)
+}
+
+.dish-qty button:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px
+}
+
+.dish-qty-value {
+  text-align: center;
+  font: 700 1rem/1 var(--brand-font);
+  font-variant-numeric: tabular-nums
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dish-qty button:hover {
+    background: #842f24
+  }
+}
+
+/* Option chips: native radios (arrow keys, Space, touch) drawn as one-tap buttons showing every price. */
+.dish-chips {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px
+}
+
+.dish-chip {
+  position: relative;
+  flex: 1 1 min(100%, 5.25rem);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 2px solid #976b51;
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--option-text);
+  font: 700 .9rem/1.2 var(--brand-font);
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms, border-color 140ms, color 140ms, transform 140ms cubic-bezier(.23, 1, .32, 1)
+}
+
+.dish-chip-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer
+}
+
+.dish-chip-price {
+  font-variant-numeric: tabular-nums
+}
+
+.dish-chip:has(input:checked) {
+  border-color: var(--deep);
+  background: var(--deep);
+  color: var(--cream)
+}
+
+.dish-chip:has(input:focus-visible) {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px
+}
+
+.dish-chip:active {
+  transform: scale(.97)
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dish-chip:not(:has(input:checked)):hover {
+    border-color: var(--deep);
+    background: #f3e1c8
+  }
+}
+
+/* Wider screens: chips keep a comfortable width instead of stretching across the whole row. */
+@media (min-width: 40rem) {
+  .dish-chip {
+    flex: 0 1 9rem
+  }
+}
+
+/* Four options: two by two on phones (a 3 + 1 split reads as a mistake). */
+@media (max-width: 30rem) {
+  .dish-chips--4 .dish-chip {
+    flex-basis: max(min(100%, 5.25rem), calc(50% - 4px))
+  }
+}
+
+.add-dish:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .add-dish:active,
+  .dish-qty button:active,
+  .dish-chip:active,
+  .ticket-browse:active {
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .add-dish:hover {
+    background: var(--deep);
+    color: var(--cream)
+  }
+}
+
+
+@media (min-width: 56rem) {
+  .carta-index {
+    justify-content: center;
+  }
+
+  .carta-section ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 30rem) {
+  .storefront .nav .brand-mark {
+    width: 52px;
+  }
+
+  .storefront .nav .brand-name {
+    font-size: min(.84rem, 4vw);
+  }
+
+
+}
+
+
+.storefront .menu-book[open] {
+  padding-block-end: 24px;
+}
+
+.menu-header-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1vw, 12px);
+}
+
+.menu-info {
+  position: relative;
+  z-index: 6;
+}
+
+.menu-info summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 6px;
+  list-style: none;
+  color: #ffddc0;
+  font: 700 .88rem/1.2 var(--brand-font);
+  cursor: pointer;
+}
+
+.menu-info summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-info summary:focus-visible {
+  border-radius: 8px;
+  outline: 3px solid var(--cream);
+  outline-offset: 2px;
+}
+
+.menu-info summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+
+.menu-info[open] summary::after {
+  rotate: 225deg;
+  translate: 0 1px;
+}
+
+.storefront .menu-info nav {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+  display: grid;
+  gap: 0;
+  width: min(13rem, 82vw);
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--option-text);
+  box-shadow: 0 10px 25px #1d100455;
+}
+
+.storefront .menu-info nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 10px;
+  border-radius: 6px;
+}
+
+.storefront .menu-info nav a:is(:hover, :focus-visible) {
+  background: #f0dfc6;
+  color: #782a20;
+}
+
+.menu-info-icon {
+  display: none;
+  flex: none;
+  width: 20px;
+  height: 14px;
+  background:
+    linear-gradient(currentColor 0 0) 0 0 / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) 0 50% / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) 0 100% / 100% 2px no-repeat;
+}
+
+/* Narrow phones: tighter header so wordmark, "Mi pedido N" and "Información" fit on one row. */
+@media (max-width: 26rem) {
+  .storefront .nav {
+    gap: 6px;
+  }
+
+  .storefront .nav .brand {
+    gap: 6px;
+  }
+
+  .storefront .nav .brand-name {
+    font-size: min(.8rem, 4vw);
+  }
+
+  .storefront .nav .header-order {
+    padding-inline: 6px;
+    font-size: .86rem;
+    gap: 5px;
+  }
+
+  .menu-info summary {
+    padding-inline: 6px;
+    font-size: .86rem;
+    gap: 5px;
+  }
+}
+
+/* On the narrowest phones the "Información" label cedes its space to a menu icon. The label stays in the DOM as
+   the accessible name (visually hidden), so the control keeps its name and its 44px target. */
+@media (max-width: 25rem) {
+  .menu-info summary {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  .menu-info summary::after {
+    display: none;
+  }
+
+  .menu-info-icon {
+    display: block;
+  }
+
+  .menu-info-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 23.75rem) {
+  .storefront .nav .brand-mark {
+    width: 50px;
+  }
+}
+
+@media (max-width: 21.25rem) {
+  .storefront .nav .brand-name {
+    font-size: min(.7rem, 3.5vw);
+  }
+
+  .storefront .nav .header-order {
+    padding-inline: 4px;
+  }
+}
+
+/* ---- Ticket: empty state, message preview, subtotals ---- */
+.ticket-browse {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 2px 0 12px;
+  padding: 8px 18px;
+  border: 2px solid var(--deep);
+  border-radius: 8px;
+  color: var(--deep);
+  font: 700 .9375rem/1.2 var(--brand-font);
+  transition: background-color 140ms, color 140ms, transform 140ms cubic-bezier(.23, 1, .32, 1);
+}
+
+.ticket-browse:active {
+  transform: scale(.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ticket-browse:hover {
+    background: var(--deep);
+    color: var(--cream);
+  }
+}
+
+.ticket-item span {
+  font-weight: 700;
+}
+
+.ticket-preview {
+  margin-top: 16px;
+  border: 1px solid #ceb69f;
+  border-radius: 10px;
+  background: #fffdf7;
+}
+
+.ticket-preview summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  list-style: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ticket-preview summary::-webkit-details-marker {
+  display: none;
+}
+
+.ticket-preview summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+
+.ticket-preview[open] summary::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+.ticket-preview pre {
+  margin: 0;
+  padding: 2px 12px 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--menu-text);
+  font: .9rem/1.5 var(--sans);
+}
+
+/* ---- Floating order button: count + total, and it takes its own space at the end of the page ---- */
+.storefront .order-dock {
+  position: sticky;
+  right: auto;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 1px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px 0 0 auto;
+  padding: 10px 18px;
+  border-radius: 24px;
+  /* Bounded by the viewport too: with a larger browser font size the button stays a compact pill. */
+  font-size: min(1rem, 4.4vw);
+  line-height: 1.25;
+}
+
+.storefront .order-dock[hidden] {
+  display: none;
+}
+
+.order-dock-label {
+  font-weight: 700;
+}
+
+.order-dock-meta {
+  font-size: min(.875rem, 3.9vw);
+  font-variant-numeric: tabular-nums;
+}
+
+.storefront .menu-book .ticket-preview > summary:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px;
+  border-radius: 10px;
+}

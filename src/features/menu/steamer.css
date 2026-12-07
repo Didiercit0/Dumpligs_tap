@@ -1,0 +1,401 @@
+/* Opening scene: a lit bamboo steamer on a dark counter. Geometry is in % of the .steamer box (aspect 1.25). */
+.storefront .menu-main {
+  padding: 0;
+  min-height: 100svh;
+  background: #f6ecd9
+}
+
+.storefront .menu-book > summary {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: clamp(14px, 3svh, 30px);
+  /* A minimum, not a fixed height: with a larger browser font size the cover grows instead of clipping its text. */
+  min-height: calc(100svh - 64px);
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    radial-gradient(ellipse 55% 50% at 50% 52%, #7a4a2b 0, #3a2316 48%, transparent 75%),
+    radial-gradient(ellipse 120% 60% at 50% 100%, #2b1a11, #120b08 70%);
+  -webkit-tap-highlight-color: transparent
+}
+
+.storefront .menu-book:not([open]) > summary {
+  touch-action: pinch-zoom
+}
+
+/* Bleed the dark stage to both screen edges while the menu stays in its column. */
+.storefront .menu-main {
+  overflow-x: clip
+}
+
+.storefront .menu-book > summary {
+  margin-inline: calc(50% - 50vw)
+}
+
+.steam-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none
+}
+
+.scene-eyebrow,
+.touch-cue {
+  position: relative;
+  z-index: 4;
+  max-width: calc(100% - 32px);
+  text-align: center;
+  font: 700 .88rem/1.3 var(--brand-font);
+  color: #f2c592;
+}
+
+.scene-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 14px);
+}
+
+.scene-eyebrow > span:last-child {
+  font: 400 clamp(1.05rem, 4vw, 1.6rem)/1.15 var(--display);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.scene-seal {
+  flex: none;
+  padding: 3px 5px;
+  border: 1px solid #c37561;
+  border-radius: 4px;
+  color: #ffb59d;
+  font: 700 1.12rem/1.15 'Noto Serif CJK TC', 'Songti TC', 'Microsoft JhengHei', serif;
+  letter-spacing: 0;
+}
+
+.touch-cue {
+  letter-spacing: .06em;
+  font-size: .95rem;
+  color: #f8e6cc;
+}
+
+.menu-book[open] .touch-cue,
+.menu-book[open] .scene-eyebrow {
+  opacity: 0;
+}
+
+.steamer {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: min(80vw, 56svh, 440px);
+  height: auto;
+  aspect-ratio: 1.25
+}
+
+.st-shadow {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 70%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #000c, #0000);
+  filter: blur(6px)
+}
+
+/* Cylinder wall: bent bamboo sheet (grain runs around it) + cylindrical light falloff. */
+.st-basket {
+  position: absolute;
+  top: 25%;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+.st-lid {
+  position: absolute;
+  z-index: 2;
+  top: 23.5%;
+  left: -.5%;
+  width: 101%;
+  aspect-ratio: 1200 / 454;
+  transform-origin: 50% 60%;
+}
+
+.st-lid-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 4px #21100766);
+}
+
+.st-hand {
+  position: absolute;
+  top: -79%;
+  left: 42%;
+  width: 63%;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  opacity: 0;
+  mask-image: linear-gradient(to right, #000 80%, transparent);
+}
+
+/* Reduced motion: lid simply off, everything static. */
+.menu-book[open] .st-lid {
+  opacity: 0;
+  visibility: hidden
+}
+
+.steam-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: radial-gradient(ellipse at 50% 55%, #fffaf0, #f6ecd9 65%, #e9d7be);
+  transition: opacity .22s cubic-bezier(.23, 1, .32, 1), visibility 0s .22s
+}
+
+.steam-veil.on {
+  opacity: .38;
+  visibility: visible;
+  transition: opacity .13s cubic-bezier(.23, 1, .32, 1)
+}
+
+/* Reserve the strip where "Ir directo a la carta" sits so it can never overlap the cover's own text,
+   including with a larger browser font size. */
+.storefront .menu-book:not(.instant) > summary {
+  padding-bottom: calc(44px + clamp(14px, 4svh, 36px) + 12px)
+}
+
+/* The scene is skipped (hash, already seen, skipped by the visitor): no cover, no animation. */
+.storefront .menu-book.instant > summary {
+  display: none
+}
+
+.menu-book-stage {
+  position: relative
+}
+
+/* "Ir directo a la carta": sits at the bottom of the cover area, outside <details>. */
+.scene-skip {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: clamp(14px, 4svh, 36px);
+  pointer-events: none
+}
+
+.scene-skip-button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1.5px solid #a15d46;
+  border-radius: 8px;
+  background: transparent;
+  color: #f8e6cc;
+  font: 700 .95rem/1.2 var(--brand-font);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent
+}
+
+.scene-skip-button:focus-visible {
+  outline: 3px dashed #f2c592;
+  outline-offset: 3px
+}
+
+.storefront .menu-book > summary:focus-visible {
+  outline: 0
+}
+
+.storefront .menu-book > summary:focus-visible .steamer {
+  outline: 3px dashed #f2c592;
+  outline-offset: 14px;
+  border-radius: 50%
+}
+
+.basket-label {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap
+}
+
+.scene-lock,
+.scene-lock body {
+  overflow: hidden
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  /* Arrival: spotlight warms up, steamer drops onto the counter. */
+  .menu-book > summary {
+    animation: stage-light 1.4s ease-out both
+  }
+
+  .menu-book:not([open]) .steamer {
+    animation: steamer-drop 1.1s .25s cubic-bezier(.3, 1.35, .5, 1) both
+  }
+
+  .menu-book:not([open]) .st-shadow {
+    animation: shadow-drop 1.1s .25s cubic-bezier(.3, 1.35, .5, 1) both
+  }
+
+  .scene-eyebrow,
+  .touch-cue {
+    translate: 0;
+    transition: translate .4s cubic-bezier(.23, 1, .32, 1), opacity .3s cubic-bezier(.23, 1, .32, 1);
+  }
+
+  .menu-book[open] .scene-eyebrow {
+    translate: max(-35vw, -220px) 0;
+  }
+
+  .menu-book[open] .touch-cue {
+    translate: min(35vw, 220px) 0;
+    transition-delay: .03s;
+  }
+
+  .scene-skip-button {
+    transition: background-color .16s, color .16s, transform .14s cubic-bezier(.23, 1, .32, 1);
+  }
+
+  .scene-skip-button:active {
+    transform: scale(.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .scene-skip-button:hover {
+      background: #f8e6cc;
+      color: #241811;
+    }
+  }
+
+  /* Idle: steam pressure makes the lid hop now and then. Drag (--p) lifts it by hand. */
+  .menu-book:not([open]) .st-lid {
+    translate: 0 calc(var(--p, 0) * -24%);
+    rotate: calc(var(--p, 0) * -6deg);
+    animation: lid-rattle 3.6s 2.2s infinite;
+    transition: translate .45s cubic-bezier(.3, .8, .25, 1), rotate .45s
+  }
+
+  .menu-book.dragging .st-lid {
+    transition: none;
+    animation-play-state: paused
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .menu-book:not([open]) > summary:hover .st-lid {
+      translate: 0 -4%
+    }
+  }
+
+  .menu-book:not([open]) .st-hand {
+    opacity: clamp(0, calc(var(--p, 0) * 4), 1);
+    transform: translate(max(0%, calc(58% - var(--p, 0) * 105%)), min(0%, calc(var(--p, 0) * 50% - 27%)));
+    transition: opacity .2s ease, transform .35s ease;
+  }
+
+  .menu-book.dragging .st-hand {
+    transition: none;
+  }
+
+  /* Open (V1, ~700ms): the lid lifts in view as the steam bridges the move to the menu. */
+  .menu-book[open] .st-lid {
+    visibility: visible;
+    opacity: 1;
+    animation: lid-off .7s both
+  }
+
+  .menu-book[open] .st-hand {
+    animation: hand-reach .7s ease-out both;
+  }
+
+  /* One short arrival for the menu, finished while the veil clears (no second entrance layer). */
+  .menu-book.revealed .carta-index,
+  .menu-book.revealed .carta-section header {
+    animation: menu-in .2s cubic-bezier(.23, 1, .32, 1) both
+  }
+
+  .menu-book.revealed .menu-banner-inner {
+    animation: head-in .24s cubic-bezier(.23, 1, .32, 1) both
+  }
+
+  /* Skipped or opened directly: lid and menu are simply in their final state. */
+  .menu-book.instant .st-lid,
+  .menu-book.instant .st-hand,
+  .menu-book.instant .carta-index,
+  .menu-book.instant .carta-section header,
+  .menu-book.instant .menu-banner-inner {
+    animation: none
+  }
+
+  @keyframes stage-light {
+    from { background-color: #000; filter: brightness(.2) }
+    to { filter: none }
+  }
+
+  @keyframes steamer-drop {
+    0% { opacity: 0; transform: translateY(-38%) scale(.94) }
+    40% { opacity: 1 }
+    100% { transform: none }
+  }
+
+  @keyframes shadow-drop {
+    0% { opacity: 0; transform: translateY(38%) scale(.5) }
+    100% { opacity: 1; transform: none }
+  }
+
+  @keyframes lid-rattle {
+    0%, 78%, 100% { transform: none }
+    81% { transform: translateY(-3.5%) rotate(-1.4deg) }
+    84% { transform: translateY(0) }
+    87% { transform: translateY(-2.2%) rotate(1.1deg) }
+    90% { transform: none }
+  }
+
+  /* 0-280ms: lift (ease-out); 280-700ms: sail off (ease-in-out). Starts from the drag position. */
+  @keyframes lid-off {
+    0% {
+      transform: translateY(calc(var(--opening-p, 0) * -24%)) rotate(calc(var(--opening-p, 0) * -6deg));
+      animation-timing-function: cubic-bezier(.23, 1, .32, 1)
+    }
+    40% {
+      transform: translateY(-39%) rotate(-4deg);
+      animation-timing-function: cubic-bezier(.77, 0, .175, 1)
+    }
+    100% { transform: translate(62%, -140%) rotate(16deg) scale(.88); opacity: 0 }
+  }
+
+  @keyframes hand-reach {
+    0% {
+      transform: translate(max(0%, calc(58% - var(--opening-p, 0) * 105%)), min(0%, calc(var(--opening-p, 0) * 50% - 27%)));
+      opacity: clamp(0, calc(var(--opening-p, 0) * 4), 1);
+    }
+    21% { opacity: 1 }
+    40%, 100% { transform: none; opacity: 1 }
+  }
+
+  @keyframes menu-in {
+    from { opacity: .82; transform: translateY(4px) }
+  }
+
+  @keyframes head-in {
+    from { opacity: .82; transform: translateY(4px) }
+  }
+
+}
+

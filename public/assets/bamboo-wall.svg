@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" preserveAspectRatio="none">
+ <!-- Bent bamboo sheet: fibers run around the steamer (horizontal). -->
+ <defs>
+  <filter id="dark" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency=".004 .32" numOctaves="3" seed="3"/>
+   <feColorMatrix values="0 0 0 0 .48  0 0 0 0 .31  0 0 0 0 .13  1.9 0 0 0 -.95"/>
+  </filter>
+  <filter id="light" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency=".006 .5" numOctaves="2" seed="11"/>
+   <feColorMatrix values="0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .76  1.8 0 0 0 -.95"/>
+  </filter>
+  <filter id="speck" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2"/>
+   <feColorMatrix values="0 0 0 0 .4  0 0 0 0 .25  0 0 0 0 .1  0 0 0 -2.2 1.25"/>
+  </filter>
+ </defs>
+ <rect width="600" height="120" fill="#d8b37a"/>
+ <rect width="600" height="120" filter="url(#dark)" opacity=".7"/>
+ <rect width="600" height="120" filter="url(#light)" opacity=".55"/>
+ <rect width="600" height="120" filter="url(#speck)" opacity=".35"/>
+</svg>

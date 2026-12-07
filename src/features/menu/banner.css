@@ -1,0 +1,228 @@
+.storefront .menu-main {
+  container-type: inline-size;
+}
+
+.menu-banner {
+  position: relative;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  width: 100cqw;
+  margin-inline: calc((100% - 100cqw) / 2);
+  min-height: clamp(20rem, 34vw, 29rem);
+  background: #302019;
+  color: #fff6e5;
+}
+
+.menu-banner-photos,
+.menu-banner-photos img,
+.menu-banner::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.menu-banner-photos {
+  z-index: -2;
+  overflow: hidden;
+}
+
+.menu-banner-photos img {
+  object-fit: cover;
+  object-position: center 52%;
+  opacity: 0;
+}
+
+.menu-banner-photos .is-current {
+  opacity: 1;
+}
+
+.menu-banner::after {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(0deg, #180d09ee, #180d0970),
+    linear-gradient(90deg, #180d09bf, transparent 78%);
+}
+
+.menu-banner-inner {
+  display: grid;
+  /* minmax(0, …) lets long words shrink into the column instead of widening it (larger browser font size). */
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  gap: 12px;
+  width: min(calc(100% - 2 * var(--menu-gutter)), 76rem);
+  margin-inline: auto;
+  padding-block: clamp(22px, 5vw, 44px);
+  text-align: left;
+}
+
+.storefront .menu-banner h1 {
+  width: fit-content;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: 400 clamp(1.35rem, 3vw, 2rem)/1.15 var(--display);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+.storefront .menu-banner h1 em {
+  color: #ffc994;
+  font-style: normal;
+}
+
+.menu-banner-slide,
+.menu-banner-feature {
+  min-width: 0;
+}
+
+.menu-banner-feature p {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.menu-banner-feature .menu-banner-note {
+  margin-bottom: 6px;
+  color: #ffd3a8;
+  font-weight: 700;
+}
+
+.menu-banner-title {
+  max-width: 18ch;
+  font-family: var(--display);
+  font-size: min(clamp(1.9rem, 5vw, 4rem), 9vw);
+  font-weight: 400;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.menu-banner-feature .menu-banner-price {
+  margin-block: 8px 10px;
+}
+
+.menu-banner-link,
+.menu-banner-controls button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+}
+
+.menu-banner-link {
+  max-inline-size: 100%;
+  padding-inline: 16px;
+  background: #ffdfba;
+  color: #321c15;
+  overflow-wrap: anywhere;
+}
+
+.menu-banner-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-banner-controls button {
+  min-width: 44px;
+  padding: 0;
+  background: #1d120fe0;
+  color: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.menu-banner-controls button:hover {
+  background: #613529;
+}
+
+.menu-banner :focus-visible {
+  outline: 3px solid #fff6e5;
+  outline-offset: 3px;
+}
+
+@media (min-width: 48rem) {
+  .menu-banner-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .menu-banner-inner h1 {
+    grid-column: 1 / -1;
+  }
+
+  .menu-banner-controls {
+    align-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-banner-photos img {
+    transition: opacity .55s cubic-bezier(.22, .75, .24, 1);
+  }
+
+  .menu-banner-feature {
+    animation: banner-feature-in .4s cubic-bezier(.22, .75, .24, 1) both;
+  }
+
+  @keyframes banner-feature-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Phones: a compact banner (title, price, link and the manual controls on two short rows) so the
+   categories and the first dishes are reachable without scrolling past a poster. */
+@media (max-width: 47.99rem) {
+  .menu-banner {
+    min-height: clamp(11rem, 54vw, 14rem);
+  }
+
+  .menu-banner-inner {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.5rem, calc(50% - 5px))), 1fr));
+    gap: 6px 10px;
+    padding-block: 14px;
+  }
+
+  .menu-banner-inner h1,
+  .menu-banner-live {
+    grid-column: 1 / -1;
+  }
+
+  .menu-banner-slide {
+    display: contents;
+  }
+
+  .menu-banner-link {
+    justify-self: start;
+    min-width: 0;
+    padding-block: 6px;
+    text-align: center;
+  }
+
+  .menu-banner-controls {
+    justify-self: end;
+  }
+
+  .menu-banner-title {
+    max-width: none;
+    font-size: min(clamp(1.45rem, 6.6vw, 2.1rem), 9vw);
+  }
+
+  .menu-banner-feature .menu-banner-note {
+    margin-bottom: 2px;
+  }
+
+  .menu-banner-feature .menu-banner-price {
+    margin-block: 4px 0;
+  }
+}
+
+@media (max-width: 24rem) {
+  .menu-banner-link {
+    padding-inline: 12px;
+    font-size: .95rem;
+  }
+}
